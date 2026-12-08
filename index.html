@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>NOVA AI</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #080d18;
+  color: #edf3ff;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 22px 18px;
+  border-bottom: 1px solid #202b40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #8bbcff;
+}
+
+.status {
+  color: #7cdaaa;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+select {
+  background: #172238;
+  color: white;
+  border: 1px solid #34435e;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 17px;
+}
+
+.welcome {
+  text-align: center;
+  margin: 55px 0 35px;
+}
+
+.orb {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  margin: auto;
+  background: radial-gradient(circle, #8bc5ff, #3455a5 65%, #172238);
+  box-shadow: 0 0 35px #3979d977;
+}
+
+h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #8998b1;
+  font-size: 14px;
+}
+
+.message {
+  padding: 14px 16px;
+  margin: 13px 0;
+  border-radius: 16px;
+  max-width: 85%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.nova {
+  background: #17243a;
+  border: 1px solid #263957;
+}
+
+.user {
+  background: #2857a0;
+  margin-left: auto;
+}
+
+.composer {
+  padding: 13px;
+  border-top: 1px solid #202b40;
+  display: flex;
+  gap: 9px;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: #151f31;
+  border: 1px solid #34435e;
+  border-radius: 14px;
+  padding: 14px;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  background: #4385e8;
+  color: white;
+  border: none;
+  border-radius: 13px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+button:active { opacity: .7; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">NOVA</div>
+    <div class="status">● SYSTEM ONLINE</div>
+  </div>
+
+  <select id="personality">
+    <option value="classic">Classic</option>
+    <option value="casual">Casual</option>
+  </select>
+</header>
+
+<main id="chat">
+  <div class="welcome" id="welcome">
+    <div class="orb"></div>
+    <h1>Good evening.</h1>
+    <div class="subtitle">
+      I'm NOVA, your personal assistant.
+    </div>
+  </div>
+
+  <div class="message nova">
+    Hello! I'm ready to get started.
+    My AI connection is coming soon.
+  </div>
+</main>
+
+<div class="composer">
+  <input id="input" placeholder="Message NOVA..." autocomplete="off">
+  <button id="send">Send</button>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const personality = document.getElementById("personality");
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  const mode = personality.value;
+
+  setTimeout(() => {
+    const reply = mode === "classic"
+      ? "Message received. My AI brain hasn't been connected yet. That is our next development step."
+      : "Got your message! I'm still getting my AI brain connected. That's what we'll build next.";
+
+    addMessage(reply, "nova");
+  }, 400);
+}
+
+send.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
